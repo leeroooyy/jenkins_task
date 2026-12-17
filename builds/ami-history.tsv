@@ -1,0 +1,8 @@
+2026-12-17 19:17	build #6	alma	ami-0921a222199f6346e	jenkins=2.580.3 java=jdk-21.0.13.1+2
+2026-12-17 19:17	build #6	debian	ami-091ea647c360df183	jenkins=2.580.3 java=jdk-21.0.13.1+2
+2026-12-17 19:17	build #6	fedora	ami-04c3a5183e1328768	jenkins=2.580.3 java=jdk-21.0.13.1+2
+2026-12-17 19:17	build #6	rhel	ami-08836e280fcdae876	jenkins=2.580.3 java=jdk-21.0.13.1+2
+2026-12-17 19:17	build #6	rocky	ami-036d0cabc580b8fd4	jenkins=2.580.3 java=jdk-21.0.13.1+2
+2026-12-17 19:17	build #6	suse	ami-093e2577193ec9854	jenkins=2.580.3 java=jdk-21.0.13.1+2
+2026-12-17 19:17	build #6	ubuntu	ami-0a8fecfe98b8d004e	jenkins=2.580.3 java=jdk-21.0.13.1+2
+2026-12-17 19:17	build #6	windows	ami-0d6f825eae58d1456	jenkins=2.580.3 java=jdk-21.0.13.1+2
