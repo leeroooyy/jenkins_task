@@ -11,16 +11,18 @@ rm -rf "$TEST_HOME"
 install -d -o jenkins -g jenkins -m 0750 "$TEST_HOME"
 runuser -u jenkins -- env JENKINS_HOME="$TEST_HOME" /opt/java/current/bin/java -Djava.awt.headless=true \
   -jar /opt/jenkins/jenkins.war --httpPort=8080 >"$WORK/verify.out" 2>&1 &
+JENKINS_PID=$!
 
 READY=no
 for i in $(seq 1 60); do
-  if grep -q 'Jenkins is fully up and running' "$WORK/verify.out"; then READY=yes; break; fi
-  pgrep -u jenkins -f jenkins.war >/dev/null || { echo "Jenkins process exited"; break; }
-  echo "Waiting for Jenkins... ($i/60)"
   sleep 5
+  if grep -q 'Jenkins is fully up and running' "$WORK/verify.out"; then READY=yes; break; fi
+  kill -0 "$JENKINS_PID" 2>/dev/null || { echo "Jenkins process exited"; break; }
+  echo "Waiting for Jenkins... ($i/60)"
 done
 if [ "$READY" != yes ]; then
-  tail -n 60 "$WORK/verify.out"
+  grep -E 'SEVERE|Caused' "$WORK/verify.out" | head -n 20 || true
+  tail -n 30 "$WORK/verify.out"
   echo "Jenkins did not start"
   exit 1
 fi

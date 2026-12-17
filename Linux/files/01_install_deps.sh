@@ -9,7 +9,7 @@ else echo "Unsupported package manager"; exit 1
 fi
 echo "Package manager: $PM"
 
-PKGS=(jq unzip)
+PKGS=(jq unzip fontconfig)
 command -v curl >/dev/null || PKGS+=(curl)
 command -v tar  >/dev/null || PKGS+=(tar)
 command -v od   >/dev/null || PKGS+=(coreutils)
